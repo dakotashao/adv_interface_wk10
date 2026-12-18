@@ -23,3 +23,7 @@ The Axis Nav system with 92 minerals: L0 where each was first found, L1–L2 the
 ## Foam, taken literally (exploration after Dan's feedback)
 
 Small bubbles instead of one: sea foam, gathering, growth, light through, cloud, and a foam nav. Lighter colours and a milky ↔ clear film. [Open](https://dakotashao.github.io/adv_interface_wk10/foam-lab/)
+
+## Dive Log · Sea foam
+
+The Dive Log foam, taken literally: the page is a water surface covered in foam, and every control is a clear window of water in it. [Open](https://dakotashao.github.io/adv_interface_wk10/sea-foam/)

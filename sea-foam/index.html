@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dive Log · Sea foam</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#123c44;--inkm:rgba(18,60,68,.7);--halo:0 0 4px #e6f2f3,0 0 8px #e6f2f3,0 0 14px #e6f2f3,0 0 22px #e6f2f3}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#7dbcc3;font:400 15px "Inter Tight",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;color:#fff}
+#cv{position:fixed;inset:0;width:100%;height:100%;display:block}
+.stage{position:fixed;left:50%;top:50%;width:1440px;height:900px;transform-origin:50% 50%}
+.w{position:absolute;display:flex;align-items:center;cursor:pointer;user-select:none;transition:transform .9s cubic-bezier(.25,.7,.25,1);text-shadow:0 1px 8px rgba(10,60,70,.25)}
+.w:hover{transform:scale(1.06)}
+.w.circ:hover{transform:scale(1.08)}
+.w:active{transform:scale(.97);transition-duration:.35s}
+.pill{height:30px;border-radius:15px;padding:0 16px 0 18px;justify-content:space-between;width:222px;left:156px;font-size:14.5px}
+.pill span{color:rgba(255,255,255,.66);font-size:13px}
+.circ{border-radius:50%;flex-direction:column;justify-content:center;text-align:center}
+.lbl{position:absolute;left:158px;font-size:11px;letter-spacing:.09em;color:var(--ink);font-weight:500;pointer-events:none;text-shadow:var(--halo)}
+h1{position:absolute;left:414px;top:66px;margin:0;font:300 52px/1 "Inter Tight",sans-serif;letter-spacing:-.035em;color:var(--ink);transition:opacity .6s;text-shadow:var(--halo)}
+.sub{position:absolute;left:416px;top:134px;font-size:14px;color:var(--ink);text-shadow:var(--halo)}
+.big b{font:300 108px/1 "Inter Tight",sans-serif;letter-spacing:-.04em;transition:opacity .5s}
+.big small{font-size:14px;margin-top:6px}.big em{font-style:normal;font-size:12.5px;color:rgba(255,255,255,.7);margin-top:2px}
+.sat{font-size:14px}.sat em{font-style:normal;font-size:12px;color:rgba(255,255,255,.7);margin-top:2px}
+.row{height:44px;width:332px;left:912px;border-radius:22px;padding:0 20px 0 22px;justify-content:space-between}
+.row div{display:flex;flex-direction:column}.row em{font-style:normal;font-size:12px;color:rgba(255,255,255,.68);margin-top:1px}.row span{font-size:12.5px;color:rgba(255,255,255,.72)}
+.act{height:46px;width:140px;border-radius:23px;justify-content:center;font-size:14.5px}
+.clover{position:absolute;left:156px;top:156px;width:48px;height:48px}
+.clover .w{width:22px;height:22px}
+.logt{position:absolute;left:214px;top:175px;font-size:14.5px;color:var(--ink);pointer-events:none;text-shadow:var(--halo)}
+.specv{position:fixed;inset:0;z-index:9;display:grid;place-items:center;background:rgba(200,228,231,.5);-webkit-backdrop-filter:blur(30px);backdrop-filter:blur(30px);opacity:0;pointer-events:none;transition:opacity .8s ease;color:var(--ink)}
+.specv.on{opacity:1;pointer-events:auto}
+.card{width:min(760px,90vw);max-height:84vh;overflow:auto;background:rgba(255,255,255,.78);border-radius:34px;padding:40px 44px;box-shadow:0 30px 80px rgba(10,60,70,.16)}
+.card h3{font:500 28px "Inter Tight",sans-serif;letter-spacing:-.03em;margin:0 0 20px}
+.card dl{display:grid;grid-template-columns:140px 1fr;gap:12px 20px;margin:0;font-size:14px;line-height:1.5}
+.card dt{color:var(--inkm)}.card dd{margin:0}
+</style></head>
+<body>
+<canvas id="cv"></canvas>
+<div class="stage" id="stage">
+  <div class="w circ" data-k="c" style="left:148px;top:60px;width:52px;height:52px;font-size:18px">«</div>
+
+  <div class="clover" id="clover">
+    <div class="w circ" data-k="c" style="left:0;top:0"></div><div class="w circ" data-k="c" style="left:25px;top:0"></div>
+    <div class="w circ" data-k="c" style="left:0;top:25px"></div><div class="w circ" data-k="c" style="left:25px;top:25px"></div>
+  </div>
+  <div class="logt">Log a dive</div>
+
+  <div class="lbl" style="top:232px">LOGBOOK</div>
+  <div class="w pill nav" style="top:256px">All dives<span>128</span></div>
+  <div class="w pill nav sel" style="top:292px">Komodo '26<span>3</span></div>
+  <div class="w pill nav" style="top:328px">Favourites<span>9</span></div>
+  <div class="lbl" style="top:392px">PLACES</div>
+  <div class="w pill nav" style="top:416px">Dive sites<span>34</span></div>
+  <div class="w pill nav" style="top:452px">Map<span></span></div>
+  <div class="lbl" style="top:514px">LIFE LIST</div>
+  <div class="w pill nav" style="top:538px">Species seen<span>212</span></div>
+  <div class="w pill nav" style="top:574px">Wishlist<span>5</span></div>
+  <div class="lbl" style="top:636px">KIT</div>
+  <div class="w pill nav" style="top:660px">Tanks &amp; service<span>!</span></div>
+  <div class="w pill nav" style="top:696px">Certifications<span>AOW</span></div>
+  <div class="w pill nav" style="top:732px">Settings<span></span></div>
+
+  <h1 id="title">Komodo '26</h1>
+  <div class="sub" id="sub">Your computer synced 3 dives. Tap one, then add what you saw.</div>
+
+  <div class="w circ big" data-k="c" id="big" style="left:502px;top:315px;width:250px;height:250px"><b id="bn">3</b><small id="bs">new dives</small><em id="be">Nov 14 – 15</em></div>
+  <div class="w circ sat" data-k="c" data-d="28" data-n="Manta Point" style="left:712px;top:255px;width:124px;height:124px">Manta Point<em>Nov 15</em></div>
+  <div class="w circ sat" data-k="c" data-d="21" data-n="Crystal Rock" style="left:756px;top:408px;width:96px;height:96px">Crystal Rock<em>Nov 14</em></div>
+  <div class="w circ sat" data-k="c" data-d="24" data-n="Castle Rock" style="left:704px;top:517px;width:104px;height:104px">Castle Rock<em>Nov 14</em></div>
+  <div class="w act" style="left:560px;top:574px">Add notes</div>
+
+  <div class="lbl" style="left:912px;top:342px">EARLIER THIS TRIP</div>
+  <div class="w row sat" data-d="26" data-n="Batu Bolong" style="top:366px"><div>Batu Bolong<em>Nov 13 · 2 turtles, 1 reef shark</em></div><span>26 m</span></div>
+  <div class="w row sat" data-d="10" data-n="Siaba Besar" style="top:416px"><div>Siaba Besar<em>Nov 13 · 14 species</em></div><span>10 m</span></div>
+  <div class="w row sat" data-d="19" data-n="Tatawa Besar" style="top:466px"><div>Tatawa Besar<em>Nov 12 · drift</em></div><span>19 m</span></div>
+
+  <div class="w circ" data-k="c" id="specb" style="left:1344px;top:804px;width:52px;height:52px;font-size:12.5px">Spec</div>
+</div>
+
+<div class="specv" id="specv"><div class="card">
+  <h3>Spec · Sea foam</h3>
+  <dl>
+    <dt>Idea</dt><dd>The Dive Log foam, taken literally. The page is a water surface covered in foam. Every control is a clear window of water in that foam; the foam is everything in between.</dd>
+    <dt>Foam</dt><dd>About 20,000 small bubbles packed from large to small (9–18, 3.5–9, 1.1–3.5 px). Larger bubbles show more water inside; tiny ones read as white lace.</dd>
+    <dt>Walls</dt><dd>A ring of loose bubbles hugs each window. When a window swells, it pushes them out and they drift slowly back. Neighbouring windows share a thin wall of foam.</dd>
+    <dt>States</dt><dd>Hover: the window swells (×1.06, circles ×1.08). Pressed: ×0.97. Selected: deeper water with light passing through. No strokes, no fills on top of the water.</dd>
+    <dt>Light</dt><dd>Your pointer is the light. Bubbles near it catch a highlight on the side facing it.</dd>
+    <dt>Log a dive</dt><dd>Four small bubbles; hover and they gather into one.</dd>
+    <dt>Colour</dt><dd>Water #7DBCC3 → #5AA2AB, foam #E4F1F2, ink #123C44, text in water white.</dd>
+    <dt>Motion</dt><dd>0.9 s ease-out, no overshoot. Foam: spring 0.012, damping 0.85.</dd>
+  </dl>
+</div></div>
+
+<script>
+const DPR=Math.min(2,devicePixelRatio||1),TAU=Math.PI*2,rnd=Math.random;
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d'),stage=document.getElementById('stage');
+let W,H,BED,FL,fl,bed=[],bgrid,BG=null;
+const MARGIN=5;
+
+function sprite(a){
+  const N=64,r=32,c=document.createElement('canvas');c.width=c.height=N;const g=c.getContext('2d');
+  const rg=g.createRadialGradient(r,r,0,r,r,r);
+  rg.addColorStop(0,`rgba(92,164,173,${a})`);rg.addColorStop(.7,`rgba(80,152,162,${a*1.15})`);
+  rg.addColorStop(.82,'rgba(42,108,118,.32)');rg.addColorStop(.9,'rgba(255,255,255,.92)');
+  rg.addColorStop(.97,'rgba(255,255,255,.55)');rg.addColorStop(1,'rgba(255,255,255,0)');
+  g.fillStyle=rg;g.beginPath();g.arc(r,r,r,0,TAU);g.fill();
+  const h=g.createRadialGradient(r*.62,r*.58,0,r*.62,r*.58,r*.24);h.addColorStop(0,'rgba(255,255,255,.85)');h.addColorStop(1,'rgba(255,255,255,0)');
+  g.fillStyle=h;g.fillRect(0,0,N,N);return c;
+}
+const SPR=[sprite(.1),sprite(.3),sprite(.55)];
+const SPEC=(()=>{const c=document.createElement('canvas');c.width=c.height=32;const g=c.getContext('2d'),r=g.createRadialGradient(16,16,0,16,16,16);r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.35,'rgba(255,255,255,.7)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,32,32);return c})();
+
+function fit(){const s=Math.min(innerWidth/1440,innerHeight/900);stage.style.transform=`translate(-50%,-50%) scale(${s})`}
+
+function bake(){
+  W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;
+  BED=document.createElement('canvas');BED.width=W*DPR;BED.height=H*DPR;
+  FL=document.createElement('canvas');FL.width=W*DPR;FL.height=H*DPR;fl=FL.getContext('2d');
+  const g=BED.getContext('2d');g.setTransform(DPR,0,0,DPR,0,0);
+  const lg=g.createLinearGradient(0,0,0,H);lg.addColorStop(0,'#e6f2f3');lg.addColorStop(1,'#d2e6e8');g.fillStyle=lg;g.fillRect(0,0,W,H);
+  bed=[];const cs=20,cols=Math.ceil(W/cs)+1,rows=Math.ceil(H/cs)+1;bgrid=Array.from({length:cols*rows},()=>[]);
+  const ok=(x,y,r)=>{const cx=x/cs|0,cy=y/cs|0,k=Math.ceil((r+18)/cs);
+    for(let j=cy-k;j<=cy+k;j++){if(j<0||j>=rows)continue;for(let i=cx-k;i<=cx+k;i++){if(i<0||i>=cols)continue;
+      for(const q of bgrid[j*cols+i]){const dx=q.x-x,dy=q.y-y,m=(q.r+r)*.93;if(dx*dx+dy*dy<m*m)return false}}}return true};
+  const area=W*H/1296000;
+  const passes=[[Math.round(420*area),9,18,2],[Math.round(9000*area),3.5,9,1],[Math.round(90000*area),1.1,3.5,0]];
+  for(const [n,a,b,t] of passes)for(let i=0;i<n;i++){
+    const r=a+(b-a)*rnd()**1.6,x=rnd()*W,y=rnd()*H;
+    if(ok(x,y,r)){const p={x,y,r,t};bed.push(p);bgrid[(y/cs|0)*cols+(x/cs|0)].push(p)}
+  }
+  bed.sort((p,q)=>p.r-q.r);
+  for(const p of bed){g.drawImage(SPR[p.t],p.x-p.r,p.y-p.r,2*p.r,2*p.r)}
+  bgrid.cols=cols;bgrid.cs=cs;bgrid.rows=rows;
+  BG=ctx.createLinearGradient(0,0,0,H);BG.addColorStop(0,'#86c4ca');BG.addColorStop(1,'#5aa2ab');
+  spawnRim();
+}
+
+/* windows */
+const els=[...document.querySelectorAll('.w')];
+function shapes(){return els.map(e=>{const b=e.getBoundingClientRect();const circ=e.dataset.k==='c';const hx=b.width/2,hy=b.height/2;
+  return{e,cx:b.left+hx,cy:b.top+hy,hx,hy,rr:circ?Math.min(hx,hy):Math.min(hx,hy),sel:e.classList.contains('sel')||e.classList.contains('on'),hov:e.matches(':hover')}})}
+function sdf(s,x,y){const qx=Math.abs(x-s.cx)-s.hx+s.rr,qy=Math.abs(y-s.cy)-s.hy+s.rr;
+  const ox=Math.max(qx,0),oy=Math.max(qy,0),L=Math.hypot(ox,oy);const d=L+Math.min(Math.max(qx,qy),0)-s.rr;
+  let nx,ny;if(qx>0&&qy>0){nx=ox/L;ny=oy/L}else if(qx>qy){nx=1;ny=0}else{nx=0;ny=1}
+  return[d,nx*Math.sign(x-s.cx||1),ny*Math.sign(y-s.cy||1)]}
+function rrPath(c,s,grow){const hx=s.hx+grow,hy=s.hy+grow,r=Math.min(s.rr+grow,hx,hy);c.beginPath();
+  if(c.roundRect)c.roundRect(s.cx-hx,s.cy-hy,2*hx,2*hy,r);else{c.moveTo(s.cx-hx+r,s.cy-hy);c.arcTo(s.cx+hx,s.cy-hy,s.cx+hx,s.cy+hy,r);c.arcTo(s.cx+hx,s.cy+hy,s.cx-hx,s.cy+hy,r);c.arcTo(s.cx-hx,s.cy+hy,s.cx-hx,s.cy-hy,r);c.arcTo(s.cx-hx,s.cy-hy,s.cx+hx,s.cy-hy,r);c.closePath()}}
+
+let rim=[];
+function spawnRim(){
+  rim=[];const S=shapes();
+  for(const s of S){const per=4*(s.hx+s.hy),n=Math.round(per*.42);
+    for(let i=0,k=0;i<n&&k<n*30;k++){
+      const x=s.cx+(rnd()*2-1)*(s.hx+16),y=s.cy+(rnd()*2-1)*(s.hy+16);
+      const [d]=sdf(s,x,y);if(d<1||d>13)continue;
+      if(S.some(o=>o!==s&&sdf(o,x,y)[0]<2))continue;
+      const r=1+3.6*rnd()**1.8;rim.push({x,y,hx:x,hy:y,px:x,py:y,vx:0,vy:0,r,t:r>3.4?1:0});i++}
+  }
+}
+function stepRim(S){
+  for(const p of rim){p.px=p.x;p.py=p.y;p.vx=(p.vx+(p.hx-p.x)*.012)*.85;p.vy=(p.vy+(p.hy-p.y)*.012)*.85;p.x+=p.vx;p.y+=p.vy}
+  // collide
+  const cs=10,cols=Math.ceil(W/cs)+2,rows=Math.ceil(H/cs)+2,head=new Int32Array(cols*rows).fill(-1),nx=new Int32Array(rim.length);
+  rim.forEach((p,i)=>{const id=Math.max(0,Math.min(rows-1,(p.y/cs|0)+1))*cols+Math.max(0,Math.min(cols-1,(p.x/cs|0)+1));nx[i]=head[id];head[id]=i;p._c=id});
+  for(let i=0;i<rim.length;i++){const p=rim[i];const cx=p._c%cols,cy=p._c/cols|0;
+    for(let y=cy-1;y<=cy+1;y++)for(let x=cx-1;x<=cx+1;x++){if(x<0||y<0||x>=cols||y>=rows)continue;let j=head[y*cols+x];
+      while(j>=0){if(j>i){const q=rim[j],dx=q.x-p.x,dy=q.y-p.y,m=(p.r+q.r)*.9,d2=dx*dx+dy*dy;if(d2<m*m&&d2>1e-6){const d=Math.sqrt(d2),f=(m-d)/d*.5;p.x-=dx*f;p.y-=dy*f;q.x+=dx*f;q.y+=dy*f}}j=nx[j]}}}
+  // windows push
+  for(const p of rim)for(const s of S){if(Math.abs(p.x-s.cx)>s.hx+12||Math.abs(p.y-s.cy)>s.hy+12)continue;
+    const [d,ux,uy]=sdf(s,p.x,p.y),m=p.r+MARGIN-3;if(d<m){p.x+=ux*(m-d);p.y+=uy*(m-d)}}
+  for(const p of rim){p.vx=p.x-p.px;p.vy=p.y-p.py}
+}
+
+/* light */
+let ptr=null,L={x:0,y:0},t=0;
+addEventListener('pointermove',e=>{ptr={x:e.clientX,y:e.clientY}});
+document.addEventListener('pointerleave',()=>ptr=null);
+
+function frame(){
+  t++;const S=shapes();
+  const T=ptr||{x:W*(.5+.35*Math.sin(t*.003)),y:H*(.3+.15*Math.cos(t*.004))};L.x+=(T.x-L.x)*.08;L.y+=(T.y-L.y)*.08;
+  stepRim(S);
+  const c=ctx;c.setTransform(DPR,0,0,DPR,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';
+  c.fillStyle=BG;c.fillRect(0,0,W,H);
+  // caustic light in the water
+  let lg=c.createRadialGradient(L.x,L.y,0,L.x,L.y,420);lg.addColorStop(0,'rgba(220,250,250,.45)');lg.addColorStop(1,'rgba(220,250,250,0)');c.fillStyle=lg;c.fillRect(0,0,W,H);
+  // foam layer with windows cut out
+  fl.setTransform(1,0,0,1,0,0);fl.globalCompositeOperation='source-over';fl.clearRect(0,0,FL.width,FL.height);fl.drawImage(BED,0,0);
+  fl.setTransform(DPR,0,0,DPR,0,0);fl.globalCompositeOperation='destination-out';
+  for(const s of S){rrPath(fl,s,MARGIN);fl.fill()}
+  c.setTransform(1,0,0,1,0,0);c.drawImage(FL,0,0);c.setTransform(DPR,0,0,DPR,0,0);
+  // water windows: inner depth, lens highlight
+  for(const s of S){
+    c.save();rrPath(c,s,0);c.clip();
+    if(s.sel){c.fillStyle='rgba(28,98,110,.32)';c.fillRect(s.cx-s.hx,s.cy-s.hy,2*s.hx,2*s.hy)}
+    c.shadowColor=s.sel?'rgba(10,60,70,.55)':'rgba(16,74,84,.38)';c.shadowBlur=Math.min(26,s.rr*.9+6);c.lineWidth=24;rrPath(c,s,12);c.strokeStyle='rgba(0,0,0,1)';c.stroke();
+    c.shadowBlur=0;
+    const dx=L.x-s.cx,dy=L.y-s.cy,d=Math.hypot(dx,dy)+1,ux=dx/d,uy=dy/d,near=Math.exp(-(d*d)/(500*500));
+    const m=Math.min(s.hx,s.hy),hx=s.cx+ux*(s.hx-m*.7)*.85+ux*m*.25,hy=s.cy-m*.5+uy*m*.12,hr=m*(.5+.2*near);
+    c.globalAlpha=.22+.4*near;c.drawImage(SPEC,hx-hr*1.15,hy-hr*.42,hr*2.3,hr*.84);
+    if(s.sel||near>.5){const cr=Math.min(s.hx,s.hy)*1.2;const g2=c.createRadialGradient(s.cx-ux*s.hx*.4,s.cy-uy*s.hy*.4,0,s.cx-ux*s.hx*.4,s.cy-uy*s.hy*.4,cr);
+      g2.addColorStop(0,`rgba(230,255,250,${s.sel?.28:.12*near})`);g2.addColorStop(1,'rgba(230,255,250,0)');c.globalAlpha=1;c.fillStyle=g2;c.fillRect(s.cx-s.hx,s.cy-s.hy,2*s.hx,2*s.hy)}
+    c.restore();
+  }
+  // rim bubbles
+  c.globalAlpha=1;for(const p of rim){p.in=S.some(s=>Math.abs(p.x-s.cx)<s.hx&&Math.abs(p.y-s.cy)<s.hy&&sdf(s,p.x,p.y)[0]<0);if(!p.in)c.drawImage(SPR[p.t],p.x-p.r,p.y-p.r,2*p.r,2*p.r)}
+  // sparkle near the light
+  const R=200,cs=bgrid.cs,cols=bgrid.cols,x0=Math.max(0,(L.x-R)/cs|0),x1=Math.min(cols-1,(L.x+R)/cs|0),y0=Math.max(0,(L.y-R)/cs|0),y1=Math.min(bgrid.rows-1,(L.y+R)/cs|0);
+  const sp=(p)=>{const dx=L.x-p.x,dy=L.y-p.y,d2=dx*dx+dy*dy;if(d2>R*R)return;const d=Math.sqrt(d2)+1,g=1-d/R,sr=p.r*(.35+.25*g);
+    c.globalAlpha=g*.9;c.drawImage(SPEC,p.x+dx/d*p.r*.5-sr,p.y+dy/d*p.r*.5-sr,2*sr,2*sr)};
+  for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)for(const p of bgrid[y*cols+x]){if(S.some(s=>Math.abs(p.x-s.cx)<s.hx+MARGIN&&Math.abs(p.y-s.cy)<s.hy+MARGIN&&sdf(s,p.x,p.y)[0]<MARGIN))continue;sp(p)}
+  for(const p of rim)if(!p.in)sp(p);
+  c.globalAlpha=1;
+  requestAnimationFrame(frame);
+}
+
+/* interactions */
+const big=document.getElementById('big'),bn=document.getElementById('bn'),bs=document.getElementById('bs'),be=document.getElementById('be');
+const swap=(n,s,e)=>{bn.style.opacity=0;setTimeout(()=>{bn.textContent=n;bs.textContent=s;be.textContent=e;bn.style.opacity=1},300)};
+document.querySelectorAll('.nav').forEach(n=>n.addEventListener('click',()=>{document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('sel',x===n));
+  const tl=document.getElementById('title');tl.style.opacity=0;setTimeout(()=>{tl.textContent=n.firstChild.textContent.trim();tl.style.opacity=1},300)}));
+document.querySelectorAll('.sat').forEach(n=>n.addEventListener('click',()=>{document.querySelectorAll('.sat').forEach(x=>x.classList.toggle('on',x===n));swap(n.dataset.d,'metres',n.dataset.n)}));
+big.addEventListener('click',()=>{document.querySelectorAll('.sat').forEach(x=>x.classList.remove('on'));swap('3','new dives','Nov 14 – 15')});
+// Log a dive: four bubbles gather into one
+const cl=[...document.querySelectorAll('#clover .w')];
+document.getElementById('clover').addEventListener('pointerenter',()=>cl.forEach((b,i)=>{b.style.transform=`translate(${i%2?-6:6}px,${i<2?6:-6}px) scale(1.12)`}));
+document.getElementById('clover').addEventListener('pointerleave',()=>cl.forEach(b=>b.style.transform=''));
+const sv=document.getElementById('specv');
+document.getElementById('specb').addEventListener('click',()=>sv.classList.add('on'));
+sv.addEventListener('click',e=>{if(e.target===sv)sv.classList.remove('on')});
+addEventListener('keydown',e=>{if(e.key==='Escape')sv.classList.remove('on')});
+
+fit();bake();requestAnimationFrame(frame);
+let rt;addEventListener('resize',()=>{fit();clearTimeout(rt);rt=setTimeout(bake,200)});
+</script>
+</body></html>
